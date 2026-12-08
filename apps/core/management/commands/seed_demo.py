@@ -27,7 +27,7 @@ class Command(BaseCommand):
         if opts["reset"]:
             for m in (Passage, Incident, Alert, Payment, Reservation, Vehicle, Place, Zone, Tarif, Site):
                 m.objects.all().delete()
-            User.objects.exclude(is_superuser=True).delete()
+            User.objects.all().delete()
         if Site.objects.exists():
             self.stdout.write("Données déjà présentes (utilisez --reset pour repartir de zéro).")
             return
@@ -42,8 +42,7 @@ class Command(BaseCommand):
             u = User.objects.create_user(username=username, email=username if "@" in username else "", password=PASSWORD,
                                          first_name=first, last_name=last, role=role, phone=phone, **extra)
             return u
-        if not User.objects.filter(is_superuser=True).exists():
-                User.objects.create_superuser("admin", "admin@parkup.cm", PASSWORD)
+
         mk("marcel", "Marcel", "Njoya", User.Role.AGENT, "677000001")
         mk("olympe", "Olympe", "L.", User.Role.EXPLOITANT, "677000002")
         clients = [("aicha.nkoulou@mail.cm", "Aïcha", "Nkoulou", "LT 214 AB", "Toyota Corolla"), ("jp.mbarga@mail.cm", "Jean-Paul", "Mbarga", "LT 508 CD", "Honda Civic"),
@@ -77,8 +76,6 @@ class Command(BaseCommand):
                     kind = Place.Kind.VIP if prefix == "VIP" else Place.Kind.STANDARD
                     if prefix != "VIP" and i % 15 == 3:
                         kind = Place.Kind.PMR
-                    elif prefix != "VIP" and i % 10 == 5:
-                        kind = Place.Kind.BORNE
                     places.append(Place(zone=zone, code=f"{prefix}-{i:02d}", kind=kind))
             total = len(places)
             if name == "Akwa Centre":
@@ -150,8 +147,8 @@ class Command(BaseCommand):
         # alertes et incidents
         site = sites[0]
         for kind, msg, loc in [("depassement", "LT 640 JK dépasse sa durée de 35 min", "Akwa · Place A-31"), ("bloquee", "Place VIP-02 occupée sans réservation", "Akwa · Extérieur VIP"),
-                               ("technique", "Borne EV-05 hors ligne depuis 13 h 50", "Akwa · Sous-sol A"), ("depassement", "LT 508 CD dépasse de 10 min", "Akwa · Place VIP-03"),
+                               ("technique", "Capteur A-05 hors ligne", "Akwa · Sous-sol A"), ("depassement", "LT 508 CD dépasse de 10 min", "Akwa · Place VIP-03"),
                                ("technique", "Barrière Nord : capteur à vérifier", "Akwa · Entrée Nord")]:
             Alert.objects.create(site=site, kind=kind, message=msg, location=loc)
-        for kind, loc, st in [("occupee", "VIP-02 · Extérieur VIP", "ouvert"), ("borne", "EV-05 · Sous-sol A", "en_cours"), ("barriere", "Entrée Nord", "resolu")]:
+        for kind, loc, st in [("occupee", "VIP-02 · Extérieur VIP", "ouvert"),  ("barriere", "Entrée Nord", "resolu")]:
             Incident.objects.create(kind=kind, location=loc, status=st, reported_by=agent)

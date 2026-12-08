@@ -25,7 +25,6 @@ class TarifTests(ParkupBase):
     def test_total_hourly_and_day_pass(self):
         tarif = self.site.tarif
         self.assertEqual(tarif.total("standard", 2), 1000)
-        self.assertEqual(tarif.total("borne", 2), 1600)
         self.assertEqual(tarif.total("standard", 24), tarif.day_pass)
 
 class RoleTests(ParkupBase):
@@ -41,6 +40,16 @@ class RoleTests(ParkupBase):
 
     def test_anonymous_goes_to_login(self):
         self.assertEqual(self.client.get(reverse("auto:plan")).status_code, 302)
+        
+    def test_exploitant_is_super_admin(self):
+        self.assertTrue(self.boss.is_staff and self.boss.is_superuser)
+        self.client.force_login(self.boss)
+        self.assertEqual(self.client.get("/admin/").status_code, 200)
+
+    def test_createsuperuser_becomes_exploitant(self):
+        su = User.objects.create_superuser("root", "r@x.cm", "x")
+        self.assertEqual(su.role, "exploitant")
+
 
 class ReservationFlowTests(ParkupBase):
     def test_reserve_pay_and_pass(self):
@@ -82,3 +91,5 @@ class AccessControlTests(ParkupBase):
     def test_unknown_code_is_refused(self):
         self.client.force_login(self.agent)
         self.assertContains(self.client.get(reverse("agent:lookup"), {"q": "NOPE"}), "Ticket invalide")
+    
+    

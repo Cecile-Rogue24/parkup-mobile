@@ -69,7 +69,7 @@ def open_gate(request):
 
 @agent_only
 def walk_in(request):
-    kinds = [("standard", "Standard", 500), ("pmr", "PMR", 500), ("borne", "Borne électrique", 800)]
+    kinds = [("standard", "Standard", 500), ("pmr", "PMR", 500)]
     if request.method == "POST":
         kind, hours, method = request.POST.get("kind", "standard"), int(request.POST.get("hours", 2)), request.POST.get("method", "cash")
         place = Place.objects.filter(kind=kind, status="libre", zone__site__is_active=True).first()

@@ -49,7 +49,6 @@ class Place(models.Model):
     class Kind(models.TextChoices):
         STANDARD = "standard", "Standard"
         PMR = "pmr", "PMR"
-        BORNE = "borne", "Borne électrique"
         VIP = "vip", "VIP"
 
     class Status(models.TextChoices):

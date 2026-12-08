@@ -94,7 +94,7 @@ STORAGES = {
 }
 DEFAULT_AUTO_FIELD = "django.db.models.BigAutoField"
 
-# Back-office Super Admin (Django Admin modernisé avec Unfold)
+# Back-office  (Django Admin modernisé avec Unfold)
 UNFOLD = {
     "SITE_TITLE": "Parkup · Administration",
     "SITE_HEADER": "Parkup",

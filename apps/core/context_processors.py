@@ -13,7 +13,6 @@ EXPLOITANT_MENU = [
     {"type": "link", "label": "Incidents", "icon": "check-square", "url": "exploitant:incidents"},
     {"type": "link", "label": "Sites", "icon": "store", "url": "exploitant:sites"},
     {"type": "link", "label": "Clients", "icon": "contact", "url": "exploitant:clients"},
-    {"type": "link", "label": "Bornes électriques", "icon": "package", "url": "exploitant:places", "query": "?type=borne"},
     {"type": "link", "label": "Places PMR", "icon": "home", "url": "exploitant:places", "query": "?type=pmr"},
     {"type": "category", "label": "SUPPORT"},
     {"type": "link", "label": "Journal d'audit", "icon": "alert-triangle", "url": "exploitant:audit"},
