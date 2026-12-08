@@ -13,7 +13,7 @@ class Tarif(models.Model):
     day_pass = models.PositiveIntegerField("Forfait journée (FCFA)", default=3000)
     penalty_per_hour = models.PositiveIntegerField("Pénalité de dépassement (FCFA/h)", default=1000)
     grace_minutes = models.PositiveIntegerField("Tolérance réservation (min)", default=10)
-    free_grace_minutes = models.PositiveIntegerField("Franchise sans réservation (min)", default=15)
+    free_grace_minutes = models.PositiveSmallIntegerField("Franchise sans réservation (min)", default=15)
 
     def __str__(self):
         return f"Tarifs · {self.site}"
@@ -45,6 +45,6 @@ def calculate_total(tarif, kind, starts_at, duration_minutes, *, free_grace=Fals
         kind,
         starts_at,
         duration_minutes,
-        snapshot_from_tarif(tarif),
+        snapshot_from_tarif(tarif, kind),
         free_grace=free_grace,
     )
