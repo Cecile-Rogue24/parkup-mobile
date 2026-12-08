@@ -1,0 +1,20 @@
+{% extends "agent/base.html" %}
+{% load parkup %}
+{% block title %}Entrée sans réservation · Parkup{% endblock %}
+{% block page %}{% with nav="scan" %}
+<div><a class="lnk" href="{% url 'agent:scan' %}">← Retour au scan</a><h1 style="margin-top:6px">Entrée sans réservation</h1><p class="sub" style="margin:4px 0 0">Enregistrez un véhicule qui se présente sans pass.</p></div>
+{% if done %}
+<div class="card p in" style="border-color:#007A55;max-width:640px"><div class="gap"><span class="ico lg" style="background:#D0FAE5;color:#007A55">{% lucide "circle-check" 24 %}</span><div><h2>Entrée enregistrée</h2><div class="sub sm">Barrière ouverte · place {{ done.place.code }} · {{ done.hours }} h · {{ done.total|fcfa }} FCFA encaissés</div></div></div>
+  <div class="gap" style="margin:12px 0"><div style="flex:none">{% barrier -62 150 86 %}</div>{% plate done.plate %}</div><a class="btn pri big" href="{% url 'agent:dashboard' %}">Retour au tableau de bord</a></div>
+{% else %}
+<form method="post" style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">{% csrf_token %}
+  <section class="card p" style="flex:2 1 480px">
+    {% if error %}<div class="b r" style="display:block;padding:10px;margin-bottom:10px">{{ error }}</div>{% endif %}
+    <label for="plate">Plaque d'immatriculation</label><input id="plate" name="plate" class="lp" placeholder="LT 000 AA" required style="text-transform:uppercase">
+    <label style="margin-top:16px">Type de place</label><div class="seg">{% for k, label, price in kinds %}<label><input type="radio" name="kind" value="{{ k }}"{% if forloop.first %} checked{% endif %}><span>{{ label }}</span></label>{% endfor %}</div>
+    <label style="margin-top:10px">Durée estimée</label><div class="seg">{% for h in "1234" %}<label><input type="radio" name="hours" value="{{ h }}"{% if h == "2" %} checked{% endif %}><span>{{ h }} h</span></label>{% endfor %}</div>
+    <label style="margin-top:10px">Paiement sur place</label><div class="seg"><label><input type="radio" name="method" value="cash" checked><span>Espèces</span></label><label><input type="radio" name="method" value="orange"><span>Orange Money</span></label><label><input type="radio" name="method" value="mtn"><span>MTN MoMo</span></label></div>
+  </section>
+  <section class="card p" style="flex:1 1 300px"><h2>Récapitulatif</h2><p class="sub sm" style="margin:8px 0 14px">La place est attribuée automatiquement (première place libre du type choisi). Le montant suit la grille tarifaire du site.</p><button class="btn pri big" type="submit">Enregistrer et ouvrir la barrière</button></section>
+</form>{% endif %}{% endwith %}
+{% endblock %}

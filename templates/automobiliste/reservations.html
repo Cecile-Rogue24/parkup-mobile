@@ -1,0 +1,17 @@
+{% extends "mobile/base.html" %}
+{% load parkup %}
+{% block title %}Mes réservations · Parkup{% endblock %}
+{% block content %}
+<h1>Mes réservations</h1>
+<div class="seg" style="align-self:flex-start"><a class="seg-link{% if tab == 'encours' %} on{% endif %}" href="?tab=encours">En cours</a><a class="seg-link{% if tab == 'historique' %} on{% endif %}" href="?tab=historique">Historique</a></div>
+<div style="display:flex;flex-direction:column;gap:10px">
+  {% for r in items %}
+  <div class="card p in gap" style="align-items:flex-start"><div class="thumb">{% site_thumb r.place.zone.site.name 48 %}</div>
+    <div style="flex:1"><div class="row"><h2>Place {{ r.place.code }} · {{ r.place.zone.site.name }}</h2><span class="b {{ r.badge_kind }}">{{ r.get_status_display }}</span></div>
+      <div class="sub sm" style="margin-top:3px">{{ r.starts_at|date:"d M · H:i" }} – {{ r.ends_at|date:"H:i" }} · {{ r.plate }}</div>
+      <div class="row" style="margin-top:8px"><b>{{ r.total|fcfa }} FCFA</b>{% if r.status == "active" %}<a class="lnk" href="{% url 'auto:pass' r.pk %}">Voir le pass</a>{% endif %}</div></div></div>
+  {% empty %}<div class="card p sub" style="text-align:center">Aucune réservation {% if tab == 'encours' %}en cours{% else %}passée{% endif %}.</div>{% endfor %}
+  {% if tab == 'encours' %}<a class="btn" href="{% url 'auto:plan' %}">Réserver une nouvelle place</a>{% endif %}
+</div>
+{% endblock %}
+{% block tabs %}{% with tab="reservations" %}{% include "mobile/_tabs.html" %}{% endwith %}{% endblock %}

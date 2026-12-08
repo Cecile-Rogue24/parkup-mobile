@@ -1,0 +1,14 @@
+{
+  "name": "parkup-front",
+  "private": true,
+  "scripts": {
+    "build:css": "tailwindcss -i static/src/input.css -o static/css/app.css --minify",
+    "dev:css": "tailwindcss -i static/src/input.css -o static/css/app.css --watch"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.1.0",
+    "chart.js": "^4.4.0",
+    "htmx.org": "^2.0.0",
+    "tailwindcss": "^4.1.0"
+  }
+}

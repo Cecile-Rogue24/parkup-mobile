@@ -1,0 +1,24 @@
+{% extends "mobile/base.html" %}
+{% load parkup %}
+{% block title %}Pass d'accès · Parkup{% endblock %}
+{% block content %}
+<div class="row"><h1>Pass d'accès</h1><span class="b {{ res.badge_kind }}">{{ res.get_status_display }}</span></div>
+<div class="card" style="overflow:hidden">
+  <div class="gap" style="padding:12px 14px;background:#F8F8F8;border-bottom:1px solid #E5E5E5"><div class="thumb" style="border-radius:8px">{% site_thumb res.place.zone.site.name 36 %}</div>
+    <div style="flex:1"><b style="font-size:14px">Parking {{ res.place.zone.site.name }}</b><div class="sub sm">Place {{ res.place.code }} · {{ res.place.zone.name }}</div></div><b style="font-size:20px;color:#4F46E5">{{ res.place.code }}</b></div>
+  <div style="padding:14px;text-align:center">
+    <img src="{{ qr }}" width="150" height="150" alt="QR code du pass d'accès" style="image-rendering:pixelated;margin:0 auto">
+    <div class="gap" style="justify-content:center;margin-top:8px"><b style="font-family:ui-monospace,Menlo,monospace;font-size:17px;letter-spacing:1px">{{ res.code }}</b></div>
+    <div class="dash" style="margin-top:12px"></div>
+    <div style="text-align:left;margin-top:10px"><div class="row sm"><span class="mut">Valable jusqu'à {{ res.ends_at|date:"H:i" }}</span><b>Il reste {{ left_h }} h {{ left_m|stringformat:"02d" }}</b></div><div class="bar" style="margin-top:8px"><i style="width:{{ pct }}%"></i></div></div>
+  </div>
+</div>
+<div class="card p" style="padding:2px 14px"><div class="kv"><span class="mut">Véhicule</span><span style="font-weight:500">{{ res.plate }}</span></div>
+  <div class="kv"><span class="mut">Paiement</span><span style="font-weight:500">{% if payment %}{{ payment.get_method_display }} · <span class="b g">Payé</span>{% else %}—{% endif %}</span></div></div>
+{% if res.status == "active" %}
+<div style="display:flex;gap:10px;margin-top:auto">
+  <form method="post" action="{% url 'auto:extend' res.pk %}" style="flex:1">{% csrf_token %}<button class="btn pri" type="submit">Prolonger d'1 h</button></form>
+  <form method="post" action="{% url 'auto:cancel' res.pk %}" style="flex:1" onsubmit="return confirm('Annuler cette réservation ?')">{% csrf_token %}<button class="btn dg" type="submit">Annuler</button></form>
+</div>{% endif %}
+{% endblock %}
+{% block tabs %}{% with tab="reservations" %}{% include "mobile/_tabs.html" %}{% endwith %}{% endblock %}

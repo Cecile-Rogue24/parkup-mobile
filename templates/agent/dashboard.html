@@ -1,0 +1,27 @@
+{% extends "agent/base.html" %}
+{% load parkup %}
+{% block title %}Tableau de bord agent · Parkup{% endblock %}
+{% block page %}{% with nav="dashboard" %}
+<div class="row" style="flex-wrap:wrap"><div><h1>Bonjour, {{ user.first_name|default:user.username }}</h1><p class="sub" style="margin:4px 0 0">Barrière Nord · {% now "j F Y" %}</p></div>
+  <a class="btn pri big" href="{% url 'agent:scan' %}" style="width:auto;padding:0 22px">{% lucide "scan-line" 20 %}Scanner un ticket</a></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+  <div class="card kc in"><div class="l"><span>Entrées du jour</span><span class="ico">{% lucide "log-in" 18 %}</span></div><div class="v">{{ entries }}</div><div class="s">depuis 06 h</div></div>
+  <div class="card kc in"><div class="l"><span>Sorties du jour</span><span class="ico">{% lucide "log-out" 18 %}</span></div><div class="v">{{ exits }}</div><div class="s">estimation</div></div>
+  <div class="card kc in"><div class="l"><span>Places libres</span><span class="ico">{% lucide "circle-check" 18 %}</span></div><div class="v" style="color:#007A55">{{ free }} / {{ total }}</div><div class="s">tous sites actifs</div></div>
+  <div class="card kc in"><div class="l"><span>Incidents ouverts</span><span class="ico">{% lucide "triangle-alert" 18 %}</span></div><div class="v" style="color:#C10007">{{ open_incidents.count }}</div><div class="s">à suivre avec l'exploitant</div></div>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+  <a class="tile" href="{% url 'agent:scan' %}"><span class="ico in lg">{% lucide "scan-line" 22 %}</span><span style="flex:1"><b>Scanner un ticket</b><span class="sub sm">QR code ou plaque</span></span><span class="mut">{% lucide "chevron-right" 18 %}</span></a>
+  <a class="tile" href="{% url 'agent:walkin' %}"><span class="ico in lg">{% lucide "circle-plus" 22 %}</span><span style="flex:1"><b>Entrée sans réservation</b><span class="sub sm">Enregistrer un véhicule</span></span><span class="mut">{% lucide "chevron-right" 18 %}</span></a>
+  <a class="tile" href="{% url 'agent:incident' %}"><span class="ico in lg">{% lucide "triangle-alert" 22 %}</span><span style="flex:1"><b>Signaler un incident</b><span class="sub sm">Prévenir l'exploitant</span></span><span class="mut">{% lucide "chevron-right" 18 %}</span></a>
+</div>
+<div style="display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start">
+  {% include "agent/_passages.html" %}
+  <div style="flex:1 1 300px;display:flex;flex-direction:column;gap:16px">
+    <section class="card p"><h2>Barrières</h2><div class="gap" style="margin:12px 0"><div style="flex:none">{% barrier 0 120 68 %}</div><div><b>Barrière Nord</b><div class="sub sm">Fermée · votre poste</div></div></div></section>
+    <section class="card p"><h2>Incidents ouverts</h2>
+      {% for i in open_incidents|slice:":3" %}<div class="gap" style="align-items:flex-start;margin-top:12px"><span class="ico" style="background:#FFE2E2;color:#C10007">{% lucide "triangle-alert" 18 %}</span><div style="flex:1"><div style="font-size:14px;font-weight:500">{{ i.ref }} · {{ i.get_kind_display }}</div><div class="sub sm">{{ i.created_at|date:"H:i" }} · {% badge i.get_status_display i.badge_kind %}</div></div></div>
+      {% empty %}<div class="sub sm" style="margin-top:10px">Aucun incident ouvert.</div>{% endfor %}</section>
+  </div>
+</div>{% endwith %}
+{% endblock %}

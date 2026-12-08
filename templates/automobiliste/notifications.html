@@ -1,0 +1,14 @@
+{% extends "mobile/base.html" %}
+{% load parkup %}
+{% block title %}Notifications · Parkup{% endblock %}
+{% block content %}
+<div class="row"><h1>Notifications</h1><button class="lnk" style="border:0;background:none;cursor:pointer;min-height:44px" onclick="document.querySelectorAll('.unread-dot').forEach(e=>e.remove())">Tout marquer comme lu</button></div>
+<div class="card" style="overflow:hidden">
+  {% for e in events %}
+  <div class="gap" style="align-items:flex-start;padding:12px 14px;{% if not forloop.first %}border-top:1px solid #F0F0F0{% endif %}"><span class="ico {{ e.tint }}">{% lucide e.icon 18 %}</span>
+    <div style="flex:1"><div style="font-size:14px;font-weight:500">{{ e.title }}</div><div class="sub sm">{{ e.sub }}</div>{% if e.link %}<a class="lnk sm" href="{% url 'auto:pass' e.link.pk %}" style="display:inline-block;margin-top:6px">Prolonger</a>{% endif %}</div>
+    <div style="text-align:right"><div class="hint" style="margin:0">{{ e.when|date:"H:i" }}</div>{% if e.unread %}<span class="unread-dot" style="display:inline-block;width:8px;height:8px;border-radius:50%;background:#4F46E5;margin-top:8px"></span>{% endif %}</div></div>
+  {% empty %}<div class="p sub" style="text-align:center">Aucune notification pour le moment.</div>{% endfor %}
+</div>
+{% endblock %}
+{% block tabs %}{% with tab="notifications" %}{% include "mobile/_tabs.html" %}{% endwith %}{% endblock %}

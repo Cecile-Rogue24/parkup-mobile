@@ -1,0 +1,16 @@
+{% extends "agent/base.html" %}
+{% load parkup %}
+{% block title %}Historique des passages · Parkup{% endblock %}
+{% block page %}{% with nav="history" %}
+<div class="row" style="flex-wrap:wrap"><div><h1>Historique des passages</h1><p class="sub" style="margin:4px 0 0">Barrière Nord · {% now "j F Y" %}</p></div>
+  <form method="get" class="ip" style="width:260px"><span class="l">{% lucide "search" 18 %}</span><input class="inp" name="q" value="{{ request.GET.q }}" placeholder="Rechercher une plaque"><input type="hidden" name="f" value="{{ f }}"></form></div>
+<div style="display:flex;flex-wrap:wrap;gap:16px">
+  <div class="card kc"><div class="l"><span>Passages</span><span class="ico">{% lucide "scan-line" 18 %}</span></div><div class="v">{{ stats.total }}</div></div>
+  <div class="card kc"><div class="l"><span>Autorisés</span><span class="ico">{% lucide "circle-check" 18 %}</span></div><div class="v" style="color:#007A55">{{ stats.ok }}</div></div>
+  <div class="card kc"><div class="l"><span>Refusés</span><span class="ico">{% lucide "circle-x" 18 %}</span></div><div class="v" style="color:#C10007">{{ stats.ko }}</div></div>
+  <div class="card kc"><div class="l"><span>Sans réservation</span><span class="ico">{% lucide "circle-plus" 18 %}</span></div><div class="v">{{ stats.sr }}</div></div></div>
+<section class="card p"><div>{% for key, label in filters %}<a class="chip{% if f == key %} on{% endif %}" href="?f={{ key }}">{{ label }}</a>{% endfor %}</div>
+  <div class="pr" style="border-top:0;font-size:12px;color:#737373;letter-spacing:.06em"><span>HEURE</span><span>PLAQUE</span><span>AUTOMOBILISTE</span><span>PLACE</span><span>RÉSULTAT</span></div>
+  {% for r in rows %}<div class="pr"><span class="mut">{{ r.created_at|date:"H:i" }}</span><span>{% plate r.plate %}</span><span>{{ r.reservation.user.display_name|default:"Sans réservation" }}</span><span class="mut">{{ r.reservation.place.code|default:"—" }}</span><span>{% badge r.get_result_display r.badge_kind %}</span></div>{% endfor %}
+</section>{% endwith %}
+{% endblock %}

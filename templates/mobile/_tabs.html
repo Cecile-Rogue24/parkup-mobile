@@ -1,0 +1,7 @@
+{% load parkup %}
+<nav class="tabs" aria-label="Navigation">
+  <a href="{% url 'auto:plan' %}"{% if tab == 'plan' %} class="on"{% endif %}>{% lucide "map-pin" 22 %}Places</a>
+  <a href="{% url 'auto:reservations' %}"{% if tab == 'reservations' %} class="on"{% endif %}>{% lucide "ticket" 22 %}Réservations</a>
+  <a href="{% url 'auto:notifications' %}"{% if tab == 'notifications' %} class="on"{% endif %}>{% lucide "bell" 22 %}Notifications</a>
+  <a href="{% url 'auto:profile' %}"{% if tab == 'profile' %} class="on"{% endif %}>{% lucide "user" 22 %}Profil</a>
+</nav>

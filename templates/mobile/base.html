@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+{% load parkup %}
+{% block body_class %}bg-neutral-200{% endblock %}
+{% block body %}
+<div class="app">
+  {% block topbar %}
+  <div class="top" style="padding-right:8px">
+    {% logo 28 %}{% wordmark True 17 %}<span class="sp"></span>
+    <a class="ib" href="{% url 'auto:notifications' %}" aria-label="Notifications">{% lucide "bell" 20 %}</a>
+    <a class="av" href="{% url 'auto:profile' %}" aria-label="Mon profil">{{ user.initials }}</a>
+  </div>
+  {% endblock %}
+  <main class="main {% block main_class %}{% endblock %}">{% block content %}{% endblock %}</main>
+  {% block tabs %}{% include "mobile/_tabs.html" %}{% endblock %}
+</div>
+{% endblock %}

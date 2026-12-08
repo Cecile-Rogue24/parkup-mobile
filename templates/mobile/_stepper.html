@@ -1,0 +1,6 @@
+{% load parkup %}
+<div class="stp">
+  <span class="{% if step > 1 %}d{% else %}a{% endif %}"><i>{% if step > 1 %}{% lucide "check" 12 3 %}{% else %}1{% endif %}</i>Place</span><u></u>
+  <span class="{% if step > 2 %}d{% elif step == 2 %}a{% endif %}"><i>{% if step > 2 %}{% lucide "check" 12 3 %}{% else %}2{% endif %}</i>Détails</span><u></u>
+  <span class="{% if step == 3 %}a{% endif %}"><i>3</i>Paiement</span>
+</div>
