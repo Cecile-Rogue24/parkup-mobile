@@ -13,6 +13,7 @@ def new_code():
     alphabet = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"
     return "PKP-" + "".join(secrets.choice(alphabet) for _ in range(4)) + "-" + "".join(secrets.choice(alphabet) for _ in range(4))
 
+
 class Vehicle(models.Model):
     owner = models.ForeignKey(settings.AUTH_USER_MODEL, on_delete=models.CASCADE, related_name="vehicles")
     plate = models.CharField("Plaque", max_length=12)
@@ -24,6 +25,7 @@ class Vehicle(models.Model):
 
     def __str__(self):
         return self.plate
+
 
 class Reservation(TimeStampedModel):
     class Status(models.TextChoices):
@@ -39,6 +41,12 @@ class Reservation(TimeStampedModel):
     starts_at = models.DateTimeField("Arrivée")
     hours = models.PositiveSmallIntegerField("Durée (h)", default=2)
     total = models.PositiveIntegerField("Total (FCFA)", default=0)
+    hourly_rate = models.PositiveIntegerField("Tarif horaire figé (FCFA)", default=500)
+    day_pass = models.PositiveIntegerField("Forfait journée figé (FCFA)", default=3000)
+    overstay_penalty = models.PositiveIntegerField("Pénalité horaire figée (FCFA)", default=1000)
+    tolerance_minutes = models.PositiveSmallIntegerField("Tolérance figée (min)", default=10)
+    free_grace_minutes = models.PositiveSmallIntegerField("Franchise figée (min)", default=15)
+    pricing_breakdown = models.JSONField("Détail tarifaire", default=dict, blank=True)
     status = models.CharField(max_length=12, choices=Status.choices, default=Status.EN_ATTENTE, db_index=True)
     code = models.CharField("Code de secours", max_length=12, unique=True, default=new_code)
 
@@ -64,6 +72,7 @@ class Reservation(TimeStampedModel):
     def qr_payload(self):
         return f"PARKUP:{self.code}"
 
+
 class Payment(TimeStampedModel):
     class Method(models.TextChoices):
         ORANGE = "orange", "Orange Money"
@@ -80,6 +89,12 @@ class Payment(TimeStampedModel):
     phone = models.CharField(max_length=20, blank=True)
     amount = models.PositiveIntegerField("Montant (FCFA)")
     status = models.CharField(max_length=10, choices=Status.choices, default=Status.ATTENTE)
+    hourly_rate = models.PositiveIntegerField("Tarif horaire figé (FCFA)", default=500)
+    day_pass = models.PositiveIntegerField("Forfait journée figé (FCFA)", default=3000)
+    overstay_penalty = models.PositiveIntegerField("Pénalité horaire figée (FCFA)", default=1000)
+    tolerance_minutes = models.PositiveSmallIntegerField("Tolérance figée (min)", default=10)
+    free_grace_minutes = models.PositiveSmallIntegerField("Franchise figée (min)", default=15)
+    pricing_breakdown = models.JSONField("Détail tarifaire", default=dict, blank=True)
 
     def __str__(self):
         return f"{self.get_method_display()} · {self.amount} FCFA"
