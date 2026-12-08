@@ -4,7 +4,13 @@ from django.db import models
 
 class User(AbstractUser):
     """Utilisateur Parkup. Le rôle détermine l'interface affichée après connexion."""
-
+    def save(self, *args, **kwargs):
+        if self.is_superuser:                      # un createsuperuser devient exploitant
+            self.role = self.Role.EXPLOITANT
+        if self.role == self.Role.EXPLOITANT:      # l'exploitant = Super Admin
+            self.is_staff = self.is_superuser = True
+        super().save(*args, **kwargs)
+        
     class Role(models.TextChoices):
         AUTOMOBILISTE = "automobiliste", "Automobiliste"
         AGENT = "agent", "Agent de contrôle"

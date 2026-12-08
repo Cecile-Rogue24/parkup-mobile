@@ -4,7 +4,7 @@
 - Monolithe Django, rendu côté serveur. HTMX remplace des fragments de page (plan des places, résultat du scan) sans rechargement.
 - Une app Django par domaine métier (`parkings`, `pricing`, `reservations`, `access`, `alerts`) et une app par interface (`automobiliste`, `agent`, `exploitant`).
 - Les règles métier vivent dans `apps/reservations/services.py` (pas dans les vues) pour être testées.
-- Les permissions passent par le décorateur `role_required` (`apps/core/permissions.py`). Le Super Admin accède à tout.
+- Les permissions passent par le décorateur `role_required` (`apps/core/permissions.py`). L'Exploitant est le Super Admin.
 
 ## Modèle de données
 `Site 1—n Zone 1—n Place` · `Site 1—1 Tarif` · `User 1—n Vehicle` · `User 1—n Reservation n—1 Place` · `Reservation 1—n Payment` · `Passage n—1 Reservation (facultatif)` · `Incident` · `Alert n—1 Site`.

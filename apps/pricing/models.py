@@ -8,7 +8,6 @@ class Tarif(models.Model):
     site = models.OneToOneField(Site, on_delete=models.CASCADE, related_name="tarif")
     price_standard = models.PositiveIntegerField("Standard (FCFA/h)", default=500)
     price_pmr = models.PositiveIntegerField("PMR (FCFA/h)", default=500)
-    price_borne = models.PositiveIntegerField("Borne électrique (FCFA/h)", default=800)
     price_vip = models.PositiveIntegerField("VIP (FCFA/h)", default=1000)
     day_pass = models.PositiveIntegerField("Forfait journée (FCFA)", default=3000)
     penalty_per_hour = models.PositiveIntegerField("Pénalité de dépassement (FCFA/h)", default=1000)
@@ -19,7 +18,7 @@ class Tarif(models.Model):
 
     def hourly(self, kind):
         return {Place.Kind.STANDARD: self.price_standard, Place.Kind.PMR: self.price_pmr,
-                Place.Kind.BORNE: self.price_borne, Place.Kind.VIP: self.price_vip}[kind]
+                Place.Kind.VIP: self.price_vip}[kind]
 
     def total(self, kind, hours):
         """Coût d'un stationnement. 24 h = forfait journée."""

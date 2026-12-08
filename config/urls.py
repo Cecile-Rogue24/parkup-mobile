@@ -7,5 +7,5 @@ urlpatterns = [
     path("app/", include("apps.automobiliste.urls")),
     path("agent/", include("apps.agent.urls")),
     path("exploitant/", include("apps.exploitant.urls")),
-    path("admin/", admin.site.urls),  # Super Admin
+    path("admin/", admin.site.urls),  
 ]

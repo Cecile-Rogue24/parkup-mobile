@@ -30,7 +30,7 @@ class Incident(TimeStampedModel):
         BARRIERE = "barriere", "Barrière bloquée"
         MAL_GARE = "mal_gare", "Véhicule mal garé"
         OCCUPEE = "occupee", "Place occupée sans réservation"
-        BORNE = "borne", "Panne de borne électrique"
+        EQUIPEMENT = "equipement", "Panne d'équipement"
         DEPASSEMENT = "depassement", "Dépassement de durée"
         AUTRE = "autre", "Autre"
 
