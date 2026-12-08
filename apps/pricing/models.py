@@ -1,4 +1,5 @@
 from django.db import models
+from django.utils import timezone
 
 from apps.parkings.models import Place, Site
 
@@ -29,12 +30,15 @@ class Tarif(models.Model):
             raise ValueError(f"Type de place non tarifé : {kind}") from exc
 
     def total(self, kind, hours):
-        """Compatibilité historique : estime le coût d'un nombre entier d'heures."""
+        """Compatibilité historique : estime la durée depuis minuit, heure de Douala."""
         if isinstance(hours, bool) or not isinstance(hours, int) or hours <= 0:
             raise ValueError("La durée doit être un nombre entier d'heures positif.")
-        from datetime import datetime, timezone
+        from .services import calculate_charge, snapshot_from_tarif
 
-        return calculate_total(self, kind, datetime.now(timezone.utc), hours * 60)["total"]
+        starts_at = timezone.localtime().replace(hour=0, minute=0, second=0, microsecond=0)
+        return calculate_charge(
+            kind, starts_at, hours * 60, snapshot_from_tarif(self, kind)
+        )["total"]
 
 
 def calculate_total(tarif, kind, starts_at, duration_minutes, *, free_grace=False):

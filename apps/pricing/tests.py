@@ -66,15 +66,16 @@ class PricingEngineTests(TestCase):
     def test_snapshot_survives_future_tariff_change(self):
         reservation = reservation_services.create_reservation(self.user, self.place, self.start, 2, "LT 123 AB")
         self.assertEqual(reservation.total, 1000)
+        reservation_services.pay(reservation, Payment.Method.CASH, "")
         self.tarif.price_standard = 900
         self.tarif.save()
         extended = reservation_services.extend(reservation, 1)
         self.assertEqual(extended.hourly_rate, 500)
         self.assertEqual(extended.total, 1500)
         payments = list(extended.payments.order_by("pk"))
-        self.assertEqual([p.amount for p in payments], [500])
-        self.assertEqual(payments[0].hourly_rate, 500)
-        self.assertEqual(payments[0].pricing_breakdown["payment_type"], "extension")
+        self.assertEqual([p.amount for p in payments], [1000, 500])
+        self.assertEqual(payments[-1].hourly_rate, 500)
+        self.assertEqual(payments[-1].pricing_breakdown["payment_type"], "extension")
 
     def test_exit_balance_subtracts_every_paid_payment(self):
         reservation = reservation_services.create_reservation(self.user, self.place, self.start, 2, "LT 123 AB")
