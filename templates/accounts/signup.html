@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% load parkup %}
+{% block title %}Créer un compte · Parkup{% endblock %}
+{% block body_class %}bg-neutral-200{% endblock %}
+{% block body %}
+<div class="app">
+  <div style="position:relative;height:132px;flex:none;overflow:hidden">{% scene 390 300 "0 62 390 132" %}
+    <a class="ib" href="{% url 'accounts:login' %}" aria-label="Retour" style="position:absolute;left:10px;top:10px;color:#fff;background:rgba(30,27,75,.6);border-radius:50%;width:40px;height:40px">{% lucide "chevron-left" 20 %}</a></div>
+  <form method="post" style="margin-top:-18px;background:#fff;border-radius:20px 20px 0 0;padding:20px 24px 24px;position:relative;flex:1;display:flex;flex-direction:column;gap:12px">
+    {% csrf_token %}
+    <div><h1 style="font-size:24px">Créer un compte</h1><p class="sub" style="margin:4px 0 0">Quelques informations suffisent pour réserver.</p></div>
+    {% include "accounts/_field.html" with field=form.full_name icon="user" %}
+    {% include "accounts/_field.html" with field=form.email icon="mail" %}
+    {% include "accounts/_field.html" with field=form.phone %}
+    <div class="hint" style="margin-top:-8px">Utilisé pour le paiement par Mobile Money.</div>
+    {% include "accounts/_field.html" with field=form.password icon="lock" %}
+    <label class="gap sm" style="font-weight:400;margin:0;align-items:flex-start"><input type="checkbox" name="accept" required style="width:18px;height:18px;accent-color:#4F46E5;margin-top:1px"><span>J'accepte les conditions d'utilisation et la politique de confidentialité.</span></label>
+    <button class="btn pri" style="height:48px" type="submit">Créer mon compte</button>
+    <p class="sub" style="text-align:center;margin:0">Déjà un compte ? <a class="lnk" href="{% url 'accounts:login' %}">Se connecter</a></p>
+  </form>
+</div>
+{% endblock %}

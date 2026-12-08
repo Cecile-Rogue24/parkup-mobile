@@ -1,0 +1,15 @@
+# Python
+.venv/
+__pycache__/
+*.pyc
+# Django
+db.sqlite3
+staticfiles/
+media/
+.env
+# Node
+node_modules/
+# Éditeurs
+.idea/
+.vscode/
+.DS_Store

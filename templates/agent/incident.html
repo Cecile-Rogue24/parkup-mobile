@@ -1,0 +1,19 @@
+{% extends "agent/base.html" %}
+{% load parkup %}
+{% block title %}Signaler un incident · Parkup{% endblock %}
+{% block page %}{% with nav="incident" %}
+<div><a class="lnk" href="{% url 'agent:dashboard' %}">← Tableau de bord</a><h1 style="margin-top:6px">Signaler un incident</h1><p class="sub" style="margin:4px 0 0">L'exploitant est prévenu immédiatement.</p></div>
+{% if sent %}
+<div class="card p in" style="border-color:#007A55;max-width:640px"><div class="gap"><span class="ico lg" style="background:#D0FAE5;color:#007A55">{% lucide "circle-check" 24 %}</span><div><h2>Signalement envoyé</h2><div class="sub sm">Référence {{ sent.ref }} · transmis à l'exploitant à {{ sent.created_at|date:"H:i" }}</div></div></div><a class="btn pri big" style="margin-top:14px" href="{% url 'agent:dashboard' %}">Retour au tableau de bord</a></div>
+{% else %}
+<form method="post" style="display:flex;flex-wrap:wrap;gap:20px;align-items:flex-start">{% csrf_token %}
+  <section class="card p" style="flex:2 1 520px"><label>Type d'incident</label>
+    <div style="display:flex;flex-wrap:wrap;gap:10px">{% for k, label in kinds %}<label class="tile" style="margin:0"><input type="radio" name="kind" value="{{ k }}"{% if forloop.first %} checked{% endif %} class="sr-only"><span class="ico in">{% if k == "barriere" %}{% lucide "door-open" 18 %}{% elif k == "mal_gare" %}{% lucide "car" 18 %}{% elif k == "occupee" %}{% lucide "ban" 18 %}{% elif k == "borne" %}{% lucide "zap" 18 %}{% elif k == "depassement" %}{% lucide "timer" 18 %}{% else %}{% lucide "message-circle" 18 %}{% endif %}</span><b>{{ label }}</b></label>{% endfor %}</div>
+    <div style="display:flex;flex-wrap:wrap;gap:12px;margin-top:14px"><div style="flex:1 1 220px"><label for="location">Place ou zone</label><input id="location" name="location" class="inp" value="Sous-sol A · A-12" required></div>
+      <div style="flex:1 1 220px"><label>Priorité</label><div class="seg"><label><input type="radio" name="priority" value="normal" checked><span>Normale</span></label><label><input type="radio" name="priority" value="urgent"><span>Urgente</span></label></div></div></div>
+    <label for="description" style="margin-top:14px">Description</label><textarea id="description" name="description" placeholder="Décrivez brièvement la situation"></textarea>
+    <button class="btn pri big" style="margin-top:16px" type="submit">Envoyer le signalement</button></section>
+  <section class="card p" style="flex:1 1 300px"><h2>Derniers signalements</h2>
+    {% for i in recent %}<div class="gap" style="align-items:flex-start;margin-top:12px"><span class="ico">{% lucide "triangle-alert" 18 %}</span><div style="flex:1"><div style="font-size:14px;font-weight:500">{{ i.ref }} · {{ i.get_kind_display }}</div><div class="sub sm">{{ i.created_at|date:"H:i" }} · {% badge i.get_status_display i.badge_kind %}</div></div></div>{% endfor %}</section>
+</form>{% endif %}{% endwith %}
+{% endblock %}

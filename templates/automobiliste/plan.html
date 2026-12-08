@@ -1,0 +1,5 @@
+{% extends "mobile/base.html" %}
+{% block title %}Plan des places · Parkup{% endblock %}
+{% block main_class %}plan-main{% endblock %}
+{% block content %}{% include "automobiliste/_plan_body.html" %}{% endblock %}
+{% block tabs %}{% with tab="plan" %}{% include "mobile/_tabs.html" %}{% endwith %}{% endblock %}

@@ -1,0 +1,19 @@
+{% load parkup %}
+{% if state == "none" %}
+  <div class="card p sub" style="text-align:center;padding:36px 16px">{% lucide "scan-line" 28 %}<div style="margin-top:8px">En attente d'un scan ou d'une plaque.</div></div>
+{% elif state == "ok" %}
+  <div class="in"><div class="ban ok">{% lucide "circle-check" 24 %}Accès autorisé</div>
+    <div class="card p" style="border-radius:0 0 12px 12px">
+      <div class="gap" style="margin-bottom:12px"><span class="av" style="width:44px;height:44px">{{ res.user.initials }}</span><div style="flex:1"><b style="font-size:16px">{{ res.user.display_name }}</b><div class="sub sm">{{ res.user.vehicles.first.model|default:"" }}</div></div>{% plate res.plate %}</div>
+      <div class="gap" style="padding:12px 0;border-top:1px solid #F0F0F0"><div class="thumb">{% bay res.place.code "#38BDF8" 64 54 %}</div><div style="flex:1"><b>Place {{ res.place.code }} · {{ res.place.zone.name }}</b><div class="sub sm">{{ res.starts_at|date:"H:i" }} – {{ res.ends_at|date:"H:i" }}</div></div>{% badge "Payé" "g" %}</div>
+      <div class="gap" style="padding-top:12px;border-top:1px solid #F0F0F0"><div style="flex:none;margin-left:-6px">{% if opened %}{% barrier -62 140 80 %}{% else %}{% barrier 0 140 80 %}{% endif %}</div>
+        {% if opened %}<div class="b g" style="padding:12px 16px;font-size:15px;flex:1;justify-content:center">Barrière ouverte</div>
+        {% else %}<form hx-post="{% url 'agent:open' %}" hx-target="#result" style="flex:1"><input type="hidden" name="q" value="{{ q }}"><button class="btn pri big" type="submit">Ouvrir la barrière</button></form>{% endif %}</div>
+    </div></div>
+{% else %}
+  <div class="in"><div class="ban ko">{% lucide "circle-x" 24 %}Ticket invalide / expiré</div>
+    <div class="card p" style="border-radius:0 0 12px 12px"><b>{{ reason }}</b>
+      {% if res %}<div class="gap" style="margin:12px 0">{% plate res.plate %}<span class="sub sm">{{ res.user.display_name }}</span></div>{% endif %}
+      {% if penalty %}<div class="kv"><span class="mut">Dépassement</span><span>{{ minutes }} min</span></div><div class="kv"><span class="mut">Pénalité</span><b>{{ penalty|fcfa }} FCFA</b></div>
+        <form hx-post="{% url 'agent:open' %}" hx-target="#result">{% csrf_token %}<input type="hidden" name="q" value="{{ q }}"><input type="hidden" name="penalty" value="1"><button class="btn pri big" style="margin-top:12px" type="submit">Encaisser {{ penalty|fcfa }} FCFA et ouvrir</button></form>{% endif %}</div></div>
+{% endif %}

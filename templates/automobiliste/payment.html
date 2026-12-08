@@ -1,0 +1,21 @@
+{% extends "mobile/base.html" %}
+{% load parkup %}
+{% block title %}Paiement · Parkup{% endblock %}
+{% block topbar %}{% url 'auto:reserve' res.place.pk as back %}{% include "mobile/_back.html" with back=back title="Paiement" %}{% endblock %}
+{% block tabs %}{% endblock %}
+{% block content %}
+{% include "mobile/_stepper.html" with step=3 %}
+<form method="post" style="display:flex;flex-direction:column;gap:12px;flex:1">
+  {% csrf_token %}
+  <div class="card p gap"><div class="thumb">{% bay res.place.code "#38BDF8" 56 48 %}</div>
+    <div style="flex:1"><h2>Place {{ res.place.code }} · {{ res.place.zone.name }}</h2><div class="sub sm">{{ res.starts_at|date:"d M" }} · {{ res.starts_at|date:"H:i" }} – {{ res.ends_at|date:"H:i" }} · {{ res.plate }}</div></div></div>
+  <div class="card p" style="padding:4px 14px"><div class="kv"><span class="mut">Stationnement · {{ res.hours }} h</span><span>{{ res.total|fcfa }} FCFA</span></div><div class="kv"><span class="mut">Frais de service</span><span>0 FCFA</span></div><div class="kv"><b>Total à payer</b><b style="font-size:16px">{{ res.total|fcfa }} FCFA</b></div></div>
+  <div class="sec">Moyen de paiement</div>
+  {% for key, name, ab, style, desc in methods %}
+  <label class="opt"><input type="radio" name="method" value="{{ key }}"{% if forloop.first %} checked{% endif %} class="sr-only"><span class="lgo" style="{{ style }}">{{ ab }}</span><span><b style="display:block;font-size:15px">{{ name }}</b><span class="sub sm">{{ desc }}</span></span><span class="rd"></span></label>
+  {% endfor %}
+  <div><label for="phone">Numéro Mobile Money</label><input id="phone" name="phone" value="{{ phone }}" inputmode="tel" required></div>
+  <div class="gap sm mut" style="align-items:flex-start">{% lucide "lock" 16 %}<span>Une demande de confirmation sera envoyée sur ce numéro. Aucune donnée de paiement n'est conservée.</span></div>
+  <button class="btn pri" style="height:48px;margin-top:auto" type="submit">Payer {{ res.total|fcfa }} FCFA</button>
+</form>
+{% endblock %}

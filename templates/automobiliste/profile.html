@@ -1,0 +1,22 @@
+{% extends "mobile/base.html" %}
+{% load parkup %}
+{% block title %}Profil · Parkup{% endblock %}
+{% block content %}
+<div class="card" style="overflow:hidden"><div style="height:64px;overflow:hidden">{% scene 390 300 "0 120 390 64" %}</div>
+  <div class="gap" style="padding:0 14px 14px;margin-top:-22px"><div class="av" style="width:56px;height:56px;font-size:18px;border:3px solid #fff">{{ user.initials }}</div>
+    <div style="padding-top:22px"><h2>{{ user.display_name }}</h2><div class="sub sm">{{ user.email }}{% if user.phone %} · {{ user.phone }}{% endif %}</div></div></div></div>
+<div class="sec">Mes véhicules</div>
+<div class="card" style="overflow:hidden">
+  {% for v in vehicles %}<div class="gap" style="padding:10px 14px;{% if not forloop.first %}border-top:1px solid #F0F0F0{% endif %}"><span class="ico" style="background:#312E81;width:40px">{% if forloop.first %}{% carglyph "#4F46E5" 18 32 %}{% else %}{% carglyph "#38BDF8" 18 32 %}{% endif %}</span>
+    <div style="flex:1"><b style="font-size:15px">{{ v.plate }}</b><div class="sub sm">{{ v.model|default:"—" }}</div></div>{% if v.is_primary %}<span class="b m">Principal</span>{% endif %}</div>{% endfor %}
+  <details style="border-top:1px solid #F0F0F0"><summary class="gap lnk" style="padding:12px 14px;list-style:none;cursor:pointer">{% lucide "plus" 18 %} Ajouter un véhicule</summary>
+    <form method="post" style="padding:0 14px 14px;display:flex;flex-direction:column;gap:8px">{% csrf_token %}<input name="plate" placeholder="Plaque (LT 000 AA)" required><input name="model" placeholder="Modèle (facultatif)"><button class="btn pri" type="submit">Enregistrer</button></form></details>
+</div>
+<div class="sec">Compte</div>
+<div class="card" style="overflow:hidden">
+  <a class="gap" href="{% url 'admin:password_change' %}" style="padding:9px 14px"><span class="ico">{% lucide "user" 18 %}</span><span style="flex:1;font-size:15px">Informations personnelles</span><span class="mut">{% lucide "chevron-right" 18 %}</span></a>
+  <a class="gap" href="#" style="padding:9px 14px;border-top:1px solid #F0F0F0"><span class="ico">{% lucide "credit-card" 18 %}</span><span style="flex:1;font-size:15px">Moyens de paiement</span><span class="mut">{% lucide "chevron-right" 18 %}</span></a>
+  <form method="post" action="{% url 'accounts:logout' %}" style="border-top:1px solid #F0F0F0">{% csrf_token %}<button class="gap" type="submit" style="padding:9px 14px;width:100%;border:0;background:none;color:#C10007;cursor:pointer;text-align:left"><span class="ico">{% lucide "log-out" 18 %}</span><span style="flex:1;font-size:15px">Se déconnecter</span></button></form>
+</div>
+{% endblock %}
+{% block tabs %}{% with tab="profile" %}{% include "mobile/_tabs.html" %}{% endwith %}{% endblock %}

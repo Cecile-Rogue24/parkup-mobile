@@ -1,0 +1,6 @@
+{% load parkup %}
+<div>
+  <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+  <div class="ip">{% if icon %}<span class="l">{% lucide icon 18 %}</span>{% endif %}{{ field }}</div>
+  {% for e in field.errors %}<div class="hint" style="color:#C10007">{{ e }}</div>{% endfor %}
+</div>

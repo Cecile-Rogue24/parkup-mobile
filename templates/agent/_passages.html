@@ -1,0 +1,8 @@
+{% load parkup %}
+<section id="passages" class="card p" style="flex:2 1 520px">
+  <div class="row" style="margin-bottom:10px"><div><h2>Derniers passages</h2><div class="sub sm">Barrière Nord · aujourd'hui</div></div><a class="lnk" href="{% url 'agent:history' %}">Tout voir</a></div>
+  <div>{% for key, label in filters %}<a class="chip{% if f == key %} on{% endif %}" href="?f={{ key }}" hx-get="?f={{ key }}&part=1" hx-target="#passages" hx-swap="outerHTML">{{ label }}</a>{% endfor %}</div>
+  {% for r in rows %}
+  <div class="pr"><span class="mut">{{ r.created_at|date:"H:i" }}</span><span>{% plate r.plate %}</span><span>{{ r.reservation.user.display_name|default:"Sans réservation" }}</span><span class="mut">{{ r.reservation.place.code|default:"—" }}</span><span>{% badge r.get_result_display r.badge_kind %}</span></div>
+  {% empty %}<div class="sub" style="padding:16px 4px">Aucun passage pour ce filtre.</div>{% endfor %}
+</section>

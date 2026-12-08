@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% load parkup %}
+{% block body_class %}bg-white{% endblock %}
+{% block body %}
+<div style="min-height:100vh;display:flex;flex-direction:column;background:#fff">
+  <header class="hd">
+    <div class="logo2">{% logo 30 %}{% wordmark True 18 %}</div>
+    <nav class="nav" aria-label="Navigation">
+      <a href="{% url 'agent:dashboard' %}"{% if current_url_name == 'agent:dashboard' %} class="on"{% endif %}>Tableau de bord</a>
+      <a href="{% url 'agent:scan' %}"{% if current_url_name == 'agent:scan' or current_url_name == 'agent:walkin' %} class="on"{% endif %}>Scanner</a>
+      <a href="{% url 'agent:history' %}"{% if current_url_name == 'agent:history' %} class="on"{% endif %}>Historique</a>
+      <a href="{% url 'agent:incident' %}"{% if current_url_name == 'agent:incident' %} class="on"{% endif %}>Incidents</a>
+    </nav>
+    <span class="sp"></span>
+    <span class="chip2">{% lucide "door-open" 16 %} Barrière Nord · Akwa Centre</span>
+    <details style="position:relative"><summary class="av" style="cursor:pointer;list-style:none" aria-label="Compte">{{ user.initials }}</summary>
+      <form method="post" action="{% url 'accounts:logout' %}" class="card" style="position:absolute;right:0;top:42px;z-index:20;padding:6px;min-width:170px">{% csrf_token %}<button class="gap" style="width:100%;border:0;background:none;padding:10px;cursor:pointer;color:#C10007" type="submit">{% lucide "log-out" 16 %} Se déconnecter</button></form></details>
+  </header>
+  <div class="pg">{% block page %}{% endblock %}</div>
+</div>
+{% endblock %}

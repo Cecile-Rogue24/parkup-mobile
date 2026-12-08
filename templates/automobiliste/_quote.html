@@ -1,0 +1,6 @@
+{% load parkup %}
+<div class="card p" style="padding:4px 14px">
+  <div class="kv"><span class="mut">Tarif</span><span>{% if hours >= 24 %}Forfait journée{% else %}{{ rate|fcfa }} FCFA / h{% endif %}</span></div>
+  <div class="kv"><span class="mut">Fin prévue</span><span>{{ end|date:"H:i" }}</span></div>
+  <div class="kv"><b>Total</b><b style="color:#4F46E5;font-size:16px">{{ total|fcfa }} FCFA</b></div>
+</div>

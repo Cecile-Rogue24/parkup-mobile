@@ -1,0 +1,9 @@
+[tool.ruff]
+line-length = 160
+exclude = ["node_modules", "staticfiles", "*/migrations/*"]
+[tool.ruff.lint]
+select = ["E", "F", "I"]
+ignore = ["E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"apps/core/illustrations.py" = ["E701", "E702"]
