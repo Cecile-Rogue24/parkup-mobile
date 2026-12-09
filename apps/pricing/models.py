@@ -7,7 +7,7 @@ class Tarif(models.Model):
     """Grille tarifaire configurable d'un site (FCFA)."""
 
     site = models.OneToOneField(Site, on_delete=models.CASCADE, related_name="tarif")
-    price_standard = models.PositiveIntegerField("Standard (FCFA/h)", default=300)
+    price_standard = models.PositiveIntegerField("Standard (FCFA/h)", default=500)
     price_pmr = models.PositiveIntegerField("PMR (FCFA/h)", default=500)
     price_vip = models.PositiveIntegerField("VIP (FCFA/h)", default=1000)
     day_pass = models.PositiveIntegerField("Forfait journée (FCFA)", default=3000)
@@ -41,16 +41,10 @@ class Tarif(models.Model):
             raise ValueError(f"Type de place non tarifé : {kind}") from exc
 
     def total(self, kind, hours):
-        """Compatibilité historique : calcul depuis minuit à Douala."""
+        """Compatibilité historique : calcule un tarif horaire simple avec forfait journalier."""
         if isinstance(hours, bool) or not isinstance(hours, int) or hours <= 0:
             raise ValueError("La durée doit être un nombre entier d'heures positif.")
-        from django.utils import timezone
-        from datetime import timedelta
-
-        from .services import calculate_charge, snapshot_from_tarif
-
-        starts_at = timezone.localtime().replace(hour=0, minute=0, second=0, microsecond=0)
-        return calculate_charge(kind, starts_at, hours * 60, snapshot_from_tarif(self, kind))["total"]
+        return min(self.hourly(kind) * hours, self.day_pass)
 
 
 def calculate_total(tarif, kind, starts_at, duration_minutes, *, free_grace=False):
