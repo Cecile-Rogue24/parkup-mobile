@@ -24,6 +24,8 @@ Statuts : `Place` = libre / réservée / occupée / maintenance · `Reservation`
 | Notifications | `/app/notifications/` | `notifications` | `notifications.html` |
 | Profil et véhicules | `/app/profil/` | `profile` | `profile.html` |
 
+L'interface automobiliste est installable comme application Web progressive : son manifeste et son service worker sont limités à `/app/`. Le service worker met en cache les ressources statiques et un écran hors ligne générique, jamais les pages contenant des données personnelles. Les réservations et paiements nécessitent une connexion.
+
 ## Parcours agent (`/agent/`) — tablette / ordinateur
 | Écran | URL | Vue | Template |
 |---|---|---|---|

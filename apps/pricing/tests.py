@@ -2,7 +2,6 @@ from datetime import datetime, timedelta
 from zoneinfo import ZoneInfo
 
 from django.test import TestCase
-from django.utils import timezone
 
 from apps.accounts.models import User
 from apps.parkings.models import Place, Site, Zone
@@ -10,7 +9,6 @@ from apps.pricing.models import Tarif
 from apps.pricing.services import calculate_charge, exit_balance, overstay_amount, snapshot_for_place
 from apps.reservations import services as reservation_services
 from apps.reservations.models import Payment, Reservation
-
 
 DOUALA = ZoneInfo("Africa/Douala")
 
@@ -29,6 +27,12 @@ class PricingEngineTests(TestCase):
         breakdown = calculate_charge("standard", self.start, 61, snapshot_for_place(self.place))
         self.assertEqual(breakdown["total"], 1000)
         self.assertEqual(breakdown["daily_charges"][0]["billable_hours"], 2)
+
+    def test_rounding_is_based_on_elapsed_hours_not_clock_hour_boundaries(self):
+        start = self.start + timedelta(minutes=30)
+        breakdown = calculate_charge("standard", start, 3 * 60, snapshot_for_place(self.place))
+        self.assertEqual(breakdown["total"], 1500)
+        self.assertEqual(breakdown["daily_charges"][0]["billable_hours"], 3)
 
     def test_daily_cap_after_hour_rounding(self):
         breakdown = calculate_charge("standard", self.start, 7 * 60, snapshot_for_place(self.place))

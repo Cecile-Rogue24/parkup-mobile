@@ -1,0 +1,32 @@
+{
+  "id": "/app/",
+  "name": "Parkup - Parking mobile",
+  "short_name": "Parkup",
+  "description": "Trouvez une place, réservez et accédez à votre parking avec Parkup.",
+  "start_url": "/app/",
+  "scope": "/app/",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#4F46E5",
+  "lang": "fr",
+  "icons": [
+    {
+      "src": "/static/icons/parkup-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/static/icons/parkup-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/icons/parkup.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

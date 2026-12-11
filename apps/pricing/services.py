@@ -58,8 +58,7 @@ def _segment_amount(segment_seconds, segment_start, rate, snapshot, day_pass):
     modifiers = []
 
     while remaining > 0:
-        next_hour = cursor.replace(minute=0, second=0, microsecond=0) + timedelta(hours=1)
-        seconds = min(remaining, (next_hour - cursor).total_seconds())
+        seconds = min(remaining, 3600)
         hour_rate = rate
         applied_modifiers = []
         if cursor.weekday() >= 5:
@@ -70,7 +69,7 @@ def _segment_amount(segment_seconds, segment_start, rate, snapshot, day_pass):
             percent = snapshot["night_rate_percent"]
             hour_rate += hour_rate * percent // 100
             applied_modifiers.append("night")
-        amount += ceil(seconds / 3600) * hour_rate
+        amount += hour_rate
         modifiers.append({"hour": cursor.isoformat(), "hourly_rate": hour_rate, "modifiers": applied_modifiers})
         remaining -= seconds
         cursor += timedelta(seconds=seconds)

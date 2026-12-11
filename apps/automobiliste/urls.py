@@ -4,6 +4,7 @@ from . import views
 
 app_name = "auto"
 urlpatterns = [
+    path("service-worker.js", views.service_worker, name="service_worker"),
     path("", views.plan, name="plan"),
     path("reserver/<int:place_id>/", views.reserve, name="reserve"),
     path("reserver/<int:place_id>/devis/", views.quote_view, name="quote"),

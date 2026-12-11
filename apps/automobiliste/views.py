@@ -1,5 +1,7 @@
 from datetime import datetime, timedelta
 
+from django.conf import settings
+from django.http import FileResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.views.decorators.http import require_POST
@@ -18,6 +20,15 @@ ALLOWED_HOURS = {hours for hours, _ in DURATIONS}
 
 def _htmx(request):
     return request.headers.get("HX-Request") == "true"
+
+
+def service_worker(request):
+    response = FileResponse(
+        (settings.BASE_DIR / "static" / "service-worker.js").open("rb"),
+        content_type="application/javascript",
+    )
+    response["Cache-Control"] = "no-cache"
+    return response
 
 
 @auto_only

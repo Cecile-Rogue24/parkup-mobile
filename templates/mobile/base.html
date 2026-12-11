@@ -1,5 +1,12 @@
 {% extends "base.html" %}
-{% load parkup %}
+{% load parkup static %}
+{% block head %}{{ block.super }}
+<link rel="manifest" href="{% static 'manifest.webmanifest' %}">
+<link rel="icon" href="{% static 'icons/parkup.svg' %}" type="image/svg+xml">
+<link rel="apple-touch-icon" href="{% static 'icons/parkup-192.png' %}">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Parkup">
+{% endblock %}
 {% block body_class %}bg-neutral-200{% endblock %}
 {% block body %}
 <div class="app">
@@ -13,4 +20,38 @@
   <main class="main {% block main_class %}{% endblock %}">{% block content %}{% endblock %}</main>
   {% block tabs %}{% include "mobile/_tabs.html" %}{% endblock %}
 </div>
+{% endblock %}
+{% block scripts %}{{ block.super }}
+  <script>
+    if ("serviceWorker" in navigator) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("{% url 'auto:service_worker' %}")
+          .catch(error => console.error("Impossible d'activer le mode hors ligne Parkup.", error));
+      });
+    }
+
+    let installPrompt;
+    window.addEventListener("beforeinstallprompt", event => {
+      event.preventDefault();
+      installPrompt = event;
+      const button = document.querySelector("[data-install-app]");
+      if (button) button.hidden = false;
+    });
+    document.addEventListener("click", async event => {
+      const button = event.target.closest("[data-install-app]");
+      if (!button || !installPrompt) return;
+      try {
+        installPrompt.prompt();
+        await installPrompt.userChoice;
+        installPrompt = null;
+        button.hidden = true;
+      } catch (error) {
+        console.error("Impossible d'installer Parkup depuis cette fenêtre.", error);
+      }
+    });
+    window.addEventListener("appinstalled", () => {
+      const button = document.querySelector("[data-install-app]");
+      if (button) button.hidden = true;
+    });
+  </script>
 {% endblock %}

@@ -28,6 +28,10 @@ Ouvrir http://localhost:8000. Mot de passe de tous les comptes de démo : `parku
 
 La connexion (`/compte/connexion/`) redirige chaque utilisateur vers l'interface de son rôle. `python manage.py seed_demo --reset` recrée les données (les heures de démo sont relatives à l'instant du lancement).
 
+## Déploiement de démonstration
+
+Le fichier `render.yaml` à la racine du dépôt configure un déploiement Render avec PostgreSQL, HTTPS et les données de démonstration. Importer le dépôt GitHub privé dans Render via **New > Blueprint**. Le service gratuit peut mettre environ une minute à redémarrer après une période d'inactivité; ouvrir le lien quelques minutes avant la présentation. La base gratuite Render expire après 30 jours. Les identifiants de démonstration sont publics : ne pas y stocker de données réelles.
+
 ## Feuille de style (Tailwind)
 
 Le CSS compilé est fourni (`static/css/app.css`). Pour le régénérer après avoir modifié des templates :
@@ -74,6 +78,7 @@ La CI GitHub (`.github/workflows/ci.yml`) lance ces vérifications à chaque Pul
 |---|---|
 | Plan des places, statuts rafraîchis toutes les 10 s (HTMX), réservation, calcul du coût | Fonctionnel |
 | Pass avec vrai QR code, prolongation, annulation | Fonctionnel |
+| Application automobiliste installable (PWA), mode autonome et écran hors ligne | Fonctionnel ; les pages personnelles nécessitent une connexion |
 | Contrôle agent : vérification QR / plaque, règle de dépassement, pénalité, ouverture de barrière (enregistrement du passage) | Fonctionnel |
 | Entrée sans réservation, signalement d'incident, historique | Fonctionnel |
 | Tableau de bord, places (maintenance), tarifs, alertes, incidents, zones, sites, clients | Fonctionnel, lecture de la base |
